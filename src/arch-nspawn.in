@@ -67,7 +67,7 @@ nspawn_args=(
 )
 
 if grep -q '^0::/.*\.service$' /proc/self/cgroup; then
-	nspawn_args+=(--keep-unit)
+	nspawn_args+=(--keep-unit --machine="arch-nspawn-$$")
 else
 	nspawn_args+=(
 		--slice="devtools-$(systemd-escape "${SUDO_USER:-$USER}")"
